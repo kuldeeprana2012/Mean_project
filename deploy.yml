@@ -1,0 +1,6 @@
+- hosts: web
+  tasks:
+    - name: Copy Docker image to remote
+      command: docker save myapp:latest | docker load
+    - name: Run container
+      command: docker run -d -p 80:80 myapp:latest
